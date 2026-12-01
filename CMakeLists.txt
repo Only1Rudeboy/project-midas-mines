@@ -178,7 +178,7 @@ set(ASSET_C_FLAGS
     -m32 -malign-data=abi
     -fms-extensions -ffreestanding -fno-strict-aliasing -fwrapv -funsigned-char
     -fno-common -fno-zero-initialized-in-bss -fno-toplevel-reorder -fno-pic
-    -Og -w
+    -Og -w -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-function-declaration
     -DVERSION_US -DLANG_US -DREFRESH_NTSC
     -DLEFTOVERDEBUG -DLEFTOVERSPECTRUM -DBUGFIX_R0
     -DNONMATCHING -DAVOID_UB -D_LANGUAGE_C
