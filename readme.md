@@ -1,153 +1,86 @@
-![Project Midas](port/include/presskit/PM%20thin%201%20-%20full.png)
+# Mines - new Remote, Timed and Proximity Mines for GoldenEye 007
 
-# Project Midas
+A GoldenEye 007 mod by **Rudeboy** - repository [project-midas-mines](https://github.com/Only1Rudeboy/project-midas-mines), branch `main`.
 
-> **This repository ([project-midas-mines](https://github.com/Only1Rudeboy/project-midas-mines), branch `main`): the original game + the new mines only.** Read [mods/mines/README.md](mods/mines/README.md) - players: [INSTALL.md](mods/mines/INSTALL.md), AI agent: [AI_INSTALL_PROMPT.md](mods/mines/AI_INSTALL_PROMPT.md), modders: [For modders](mods/mines/README.md#for-modders).
+*Built on [Project Midas](https://github.com/murkantor/Project-Midas), the GoldenEye 007 PC port.*
 
-This is a video game about Jimothy's presumed-dead best friend Jarvis turns out to be alive, and in possession of a space laser he intends to point at a city - so Jimothy goes to the Cuban jungle and drops Jarvis off a satellite dish.
+The **original GoldenEye 007** (PC port, base Project Midas 1.0.2b) plus **only** the new mines:
 
-Project Midas is a work-in-progress PC port of GE, built from the N64 decompilation. It runs on Windows and Linux and reads its game data from your own copy of the US cart.
+| Mine | What is new |
+|------|-------------|
+| Remote Mine | new model and textures, six LEDs chase round it (0.19 s a step), a real recorded beep on every step |
+| Timed Mine | new model and textures, a 30-segment countdown ring over its original fuse, the beep as its countdown tick (faster and faster, higher over the last 2 s) |
+| Proximity Mine | new model and textures, amber sensor lights while arming, a red sweep and a sonar ping once armed |
 
-## AI Disclaimer
+Gameplay stays original: same fuses, damage, blast, trigger radius, pickups and loadouts. Nothing else in the game
+is changed; with the mod switched off (`mod_mines=0`) the game is the stock 1.0.2b one.
 
-Claude was used in the making of this project. If you don't agree with this, please do not download either the executables or the source.
+- **Players, manual install:** [INSTALL.md](mods/mines/INSTALL.md) (step by step, no programming needed)
+- **Let an AI agent do it:** [AI_INSTALL_PROMPT.md](mods/mines/AI_INSTALL_PROMPT.md) (copy-paste prompt for Grok Bot, Claude Code, Cursor, ...)
+- **Modders:** see [For modders](#for-modders) below
 
-## Playing
+## Requirements
 
-1. Put your GE (USA) cart image in the `Data` folder next to the executable. See `Data/README.txt` for the accepted formats and other ways to point the game at it.
-2. Run `ProjectMidas.exe` (Windows) or `ProjectMidas` (Linux).
+- Your own **GoldenEye 007 (USA)** ROM (12,582,912 bytes, `.z64`/`.v64`/`.n64`). It is never included, and nobody may send or upload it.
+- Windows 10/11 or Linux, a GPU with OpenGL 3.x.
+- A Project Midas build from this repository (build it yourself or let an AI agent do it, see the guides above).
+- The mine files from this repository: `port/assets/custom_props/Models/*` -> `Data/Models/`, `Data/Sounds/remote_mine_beep.wav` -> `Data/Sounds/`.
 
-Files next to the executable:
+Mod by **Rudeboy**.
 
-| Path | What it is |
-| --- | --- |
-| `midas.ini` | Settings. Written on first run; delete it to restore the defaults. See `midas_ini_help.txt`. |
-| `Data/` | Your cart image goes here. |
-| `Data/Saves/eeprom.bin` | Save file. |
-| `Data/Profiles/` | Player profiles (`.geprofile`) and lifetime multiplayer stats (`.gestats`). |
-| `Data/WeaponSets/` | Custom multiplayer weapon sets (`.gewset`). |
-| `Data/MatchSettings/` | Saved multiplayer settings (`.gemp`), from Load / Save Settings. |
-| `Data/Devices/` | Per-device settings (`.gedevice`). Keyboard and mouse binds are in `kbm.gedevice`. |
-| `gamecontrollerdb.txt` | SDL controller mappings. |
-| `gamecontrollerdefault.txt` | Built-in controller layouts. |
-| `gamecontrolleruser.txt` | Your saved controller layouts. |
-| `Data/Logs/ge_direct.log` | The run log on Windows (the game opens no console window). |
-| `Data/Logs/crash.log` | Written if the game crashes. |
-| `Mods/` | Reserved for modded carts. This build loads the stock cart only. |
+## Switches
 
-An older `ge.ini` is renamed to `midas.ini` automatically on first run.
+`midas.ini` `[display]`: `mod_mines=1` (default) / `0` = original mines, also in the game under
+watch > Options > Gameplay > Port Options > **New Mines**. `mines_hq=1` (default) detailed meshes, `0` low-poly.
+Both take effect at the next level start.
 
-## Building
+## Licence of the mine assets
 
-The build runs in Docker, which has every tool and library both builds need. You also need the GE (USA) cart as `baserom.u.z64` in the repository root:
+**The mine models and textures (Remote, Timed and Proximity Mine) were made for Project Midas by Rudeboy and are
+free for anyone to use, modify and share in their own mods. No permission or credit is required.**
+The beep `Data/Sounds/remote_mine_beep.wav` ships with them under the same terms. The code follows the licence of
+this repository (see `LICENSE`).
 
-```
-sha1: abe01e4aeb033b6c0836819f549c791b26cfde83
-```
+## For modders
 
-### On Windows: use WSL
+You can reuse the mines in your own Project Midas mod in two ways.
 
-The commands below are for a Linux shell. On Windows, run them in WSL:
+**Only the assets** (your build already loads OBJ models, e.g. another Midas branch): copy
+`port/assets/custom_props/Models/` (12 `.obj` + 10 `.bmp`) and `Data/Sounds/remote_mine_beep.wav`. File names:
 
-1. Install WSL with Ubuntu (`wsl --install` in PowerShell), and turn on WSL integration in Docker Desktop (Settings > Resources > WSL integration).
-2. Open the Ubuntu terminal and clone the repository inside WSL, not under `/mnt/c` (much faster):
-   ```
-   cd ~
-   git clone https://github.com/murkantor/Project-Midas.git
-   cd Project-Midas
-   ```
-3. Copy your cart in, for example from your Windows Downloads folder:
-   ```
-   cp /mnt/c/Users/<you>/Downloads/baserom.u.z64 .
-   ```
+| ROM model | low-poly | high detail |
+|-----------|----------|-------------|
+| PchrremotemineZ / PchrtimedmineZ / PchrproximitymineZ (planted, pickup) | `chrremotemine.obj` `chrtimedmine.obj` `chrproximitymine.obj` | `*_hq.obj` |
+| GremotemineZ / GtimedmineZ / GproximitymineZ (held) | `remotemine.obj` `timedmine.obj` `proximitymine.obj` | `*_hq.obj` |
 
-### Build steps
+The OBJs are in N64 model units, fitted to the stock bounding boxes; `usemtl secN_vcol tex=<bmp> wrap=...` names the
+picture per display-list section (see the comment at the top of `port/src/port_models.c`).
 
-1. Build the image (once):
-   ```
-   docker build --network=host --build-arg HOST_UID=$(id -u) --build-arg HOST_GID=$(id -g) -t goldeneye .
-   ```
-2. Start a container in the repository:
-   ```
-   docker run --rm -it -v $(pwd):/home/dev/project goldeneye
-   ```
-3. Extract the assets (once):
-   ```
-   ./scripts/extract_baserom.u.sh
-   make convert_props convert_chrs convert_guns combine_images
-   ```
-4. Build for Windows (x86):
-   ```
-   cmake -B build_win -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake -DCMAKE_BUILD_TYPE=Debug -DGE_VIDEO=ON -DSDL2_MINGW_ROOT=$HOME/sdl2-mingw/SDL2-2.30.11/i686-w64-mingw32
-   cmake --build build_win -j$(nproc)
-   ```
-5. Build for Linux:
-   ```
-   cmake -B build_pc -DCMAKE_BUILD_TYPE=Debug -DGE_VIDEO=ON -DSDL2_LINUX_ROOT=$HOME/sdl2-linux-i686
-   cmake --build build_pc -j$(nproc)
-   ```
+**The code** (stock 1.0.2b based mod): take these files, they have no other dependencies:
 
-| Build | Game | Next to it |
-| --- | --- | --- |
-| Windows | `build_win/ProjectMidas.exe` | `SDL2.dll`, the controller files, `Data/` |
-| Linux | `build_pc/ProjectMidas` | the controller files, `Data/` |
+| File | Job |
+|------|-----|
+| `port/src/mod_mines.c/.h` | the `mod_mines` / `mines_hq` switch and the list of the six mine models |
+| `port/src/port_models.c` | OBJ replacement loader, limited to the models `portMinesObjFor()` names (extend that list to replace more models) |
+| `port/src/port_modeltex.c` | BMP -> CI4/CI8 textures for the OBJs (texture numbers 0xD00..) |
+| `port/src/port_mineprops.c/.h` | LED chase, countdown ring, proximity lights, the beep mixer |
+| `port/src/port_timedmine.c/.h` | the 30-tick countdown maths (the fuse itself stays stock) |
 
-To play, put a copy of `baserom.u.z64` in that build's `Data/` folder. On Windows, copy the whole `build_win` folder somewhere in Windows (from WSL: `explorer.exe build_win`) and run `ProjectMidas.exe` there. The Linux build needs 32-bit SDL2 and OpenGL on the machine that runs it. On Ubuntu or Debian:
+and these hooks in stock files (each marked `Mines mod` in the source, all `#ifndef TARGET_N64`):
 
-```
-sudo dpkg --add-architecture i386
-sudo apt update
-sudo apt install libsdl2-2.0-0:i386 libgl1:i386
-```
+- `src/game/objecthandler_2.c` `load_object_fill_header`: `portModelHeaderPristine` before the root is placed,
+  `portModelReplaceCompiled` after the pointer promote (ROM-served and compiled-in paths)
+- `src/game/image.c` `texLoad`: `portModelTexServe` (the own pictures)
+- `src/game/propobj.c`: `portMinePropsDraw` after `sub_GAME_7F04AC20` (props and stuck children),
+  `portMinePropsHitDl` in `propobjFindHit` (shots hit the stock mesh under the new one),
+  `portMinePropsTick` after `check_guard_detonate_proxmine`
+- `port/src/audio_pc.c` `portAudioPump`: `portMinePropsMix` after the synth
+- option plumbing as for any port option: `video.c`, `port_options.c`, `port_option_help.c`, `port_watchpages.c`, `front.c`
 
-## Known issues
+Self-check on a dev build (`-DMIDAS_DEV_HARNESS=ON`): `GE_STAGE=dam GE_DIFF=3 GE_MINEPROPS_CHECK=1
+GE_MINEPROPS_TIMEDTIMER=900 GE_MINEPROPS_LOG=1 [GE_MINEPROPS_RESTART=1]` plants one mine of each kind in front of
+Bond and logs models, LEDs, ring, beeps and explosions.
 
-- On some Linux systems, levels draw as a few large blank triangles. Starting the game with these environment variables works around it:
-  ```
-  GE_FULLHEIGHT=0 GE_EDGEINSET=1 ./ProjectMidas
-  ```
+## Changes
 
-## Contributing
-
-Co-op, netplay and mod loading are already in progress. Please contribute here rather than forking; see [CONTRIBUTING.md](CONTRIBUTING.md) for what a good pull request looks like, including the rules for AI-assisted changes.
-
-## License
-
-The Project Midas port code is MIT licensed; see [LICENSE](LICENSE). The license does not cover the decompiled game code, GE itself or its assets. Bundled third-party code keeps its own license; see `tools/THIRD_PARTY_NOTICES.txt`.
-
-## Acknowledgements
-
-Project Midas builds on the work of many people and projects.
-
-### Projects and references
-
-- [GoldenEye decompilation](https://github.com/n64decomp/007) by KholdFuzion and contributors
-- [GoldenEye docs](https://github.com/kholdfuzion/goldeneye_docs) by KholdFuzion and contributors
-- [Perfect Dark decompilation](https://github.com/n64decomp/perfect_dark) by Ryan Dwyer and contributors
-- [Perfect Dark PC port](https://github.com/fgsfdsfgs/perfect_dark) by fgsfds and contributors
-- [Perfect Dark netplay](https://github.com/murkantor/perfect_dark_netplay) by murkantor, a fork of fgsfds' `port-net`
-- [GE Plus](https://github.com/Joshua-1248/GoldenEye-007-Plus) by Joshua
-- [The DOOM III Network Architecture](https://mrelusive.com/publications/papers/The-DOOM-III-Network-Architecture.pdf) by J.M.P. van Waveren (id Software, 2006)
-- [ENet](https://github.com/lsalzman/enet) by Lee Salzman
-- [xdelta3](https://github.com/jmacd/xdelta) by Josh MacDonald
-- [qemu-irix](https://github.com/n64decomp/qemu-irix) by the n64decomp contributors
-- [pj64raphnetraw](https://github.com/raphnet/pj64raphnetraw) by Raphael Assenat ([raphnet-tech](https://www.raphnet-tech.com)), the reference for the raphnet adapter protocol
-- The 1964 emulator and its GE/Perfect Dark mouse injector
-
-### Bundled third-party code
-
-Each keeps its own license. The full license texts are in [`tools/THIRD_PARTY_NOTICES.txt`](tools/THIRD_PARTY_NOTICES.txt).
-
-- [Fast3D renderer](https://github.com/Emill/n64-fast3d-engine) by Emill and MaikelChan (MIT), in `port/fast3d`
-- [glad](https://github.com/Dav1dde/glad) by David Herberth, with the Khronos platform header by The Khronos Group (MIT-style), in `port/fast3d/glad`
-- [SDL2](https://github.com/libsdl-org/SDL) by Sam Lantinga and contributors (zlib), linked at runtime
-- [SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB) by Gabriel Jacobo and contributors (zlib), in `tools/gamecontrollerdb.txt`
-- [SpectNetIDE](https://github.com/Dotneteer/spectnetide) by Istvan Novak (MIT), Z80 opcode comments in `src/game/spectrum_hw.h`
-- [inflate.c](https://www.gnu.org/software/gzip/) by Mark Adler (public domain), in `src/inflate` and `src/game/zlib.c`
-- [gzip 1.2.4](https://www.gnu.org/software/gzip/) by Jean-loup Gailly (GPL-2.0+), build tool in `tools/gzipsrc`
-- [puff](https://github.com/madler/zlib/tree/develop/contrib/puff) by Mark Adler (zlib), build tool in `tools/extractor`
-- [armips](https://github.com/Kingcom/armips) by Kingcom (MIT), build tool in `tools/armips.cpp`
-- [rabbitizer](https://github.com/Decompollaborate/rabbitizer) by Decompollaborate (MIT), build tool in `tools/ido5.3_recomp/rabbitizer`
-- [ido-static-recomp](https://github.com/decompals/ido-static-recomp) by Emill and decompals (no license published), build tool in `tools/ido5.3_recomp`
-
-GE is owned by Rare, Nintendo and the Bond rights holders. This project contains no game assets.
+See [CHANGELOG.md](mods/mines/CHANGELOG.md).
