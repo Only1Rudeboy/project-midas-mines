@@ -1,32 +1,98 @@
 # Mines - new Remote, Timed and Proximity Mines for GoldenEye 007
 
-A GoldenEye 007 mod by **Rudeboy** - repository [project-midas-mines](https://github.com/Only1Rudeboy/project-midas-mines), branch `main`.
+**A GoldenEye 007 mod by Rudeboy.**
 
-*Built on [Project Midas](https://github.com/murkantor/Project-Midas), the GoldenEye 007 PC port.*
+<p align="center"><img src="mods/mines/images/mines_hero_remote_blast.gif" width="640" alt="A planted Remote Mine chases its LEDs, then goes off"></p>
 
-The **original GoldenEye 007** (PC port, base Project Midas 1.0.2b) plus **only** the new mines:
+Bond's three mines, rebuilt. New detailed models and textures, mines that **light up and beep**:
+a Remote Mine with a running LED ring, a Timed Mine with a real countdown display, and a Proximity Mine
+that shows you when it is arming and when it is live. Everything else stays original GoldenEye: same fuses,
+same blast, same trigger radius.
 
-| Mine | What is new |
-|------|-------------|
-| Remote Mine | new model and textures, six LEDs chase round it (0.19 s a step), a real recorded beep on every step |
-| Timed Mine | new model and textures, a 30-segment countdown ring over its original fuse, the beep as its countdown tick (faster and faster, higher over the last 2 s) |
-| Proximity Mine | new model and textures, amber sensor lights while arming, a red sweep and a sonar ping once armed |
+- [Highlights](#highlights)
+- [The three mines](#the-three-mines)
+- [What changes, what stays original](#what-changes-what-stays-original)
+- [Install](#install)
+- [Switches](#switches)
 
-Gameplay stays original: same fuses, damage, blast, trigger radius, pickups and loadouts. Nothing else in the game
-is changed; with the mod switched off (`mod_mines=0`) the game is the stock 1.0.2b one.
+## Highlights
+
+| | |
+|---|---|
+| 🔴 **Remote Mine** | six LEDs chase round it, one step every 0.19 s, with a recorded beep on every step |
+| ⏱️ **Timed Mine** | a 30-segment countdown ring over the original fuse: green, then yellow, then red; the beep speeds up and climbs in pitch over the last 2 seconds |
+| 📡 **Proximity Mine** | eight sensor windows blink amber while it arms, then a red sweep and a red dome flash with a sonar ping once it is live |
+| 🧱 **New models** | detailed (high-poly) and low-poly versions of all six mine models (planted and held), switchable |
+| 🎮 **Original gameplay** | fuses, damage, blast, trigger radius, pickups and loadouts are the stock ones |
+| 🆓 **Free assets** | models, textures and the beep are free for anyone to use in their own mods |
+
+## The three mines
+
+### Remote Mine
+
+<p align="center"><img src="mods/mines/images/mines_remote_led_chase.jpg" width="480" alt="Remote Mine on the ground, one of its six LEDs lit"></p>
+
+Once thrown, the Remote Mine runs a light round its six LEDs - one LED at a time, a new one every **0.19 s** -
+and plays a short recorded beep on every step, so you can hear where you left it. Mines in Bond's hand and
+pickups lying in a level stay dark; the chase starts with the throw. Set it off with the detonator as always:
+
+<p align="center"><img src="mods/mines/images/mines_remote_detonation.jpg" width="640" alt="The Remote Mine going off"></p>
+
+### Timed Mine
+
+The Timed Mine gets a **30-segment countdown ring**. All segments light up when it is planted; each countdown
+tick over the original fuse turns one off, and the last one goes dark with the explosion. The colour tells you how
+much time is left:
+
+| Segments lit | Ring colour |
+|---|---|
+| 16 - 30 | green |
+| 6 - 15 | yellow |
+| 5 or fewer | red |
+
+Every tick plays the same beep as the Remote Mine, faster and faster as the fuse runs down, and over the last
+2 seconds the pitch climbs (1.0 -> 1.8).
+
+### Proximity Mine
+
+<table><tr>
+<td align="center"><img src="mods/mines/images/mines_proximity_arming.jpg" width="360" alt="Proximity Mine arming, amber sensor lights"><br><b>Arming:</b> amber sensor lights</td>
+<td align="center"><img src="mods/mines/images/mines_proximity_armed.jpg" width="360" alt="Proximity Mine armed, red dome flash"><br><b>Armed:</b> red sweep and dome flash</td>
+</tr></table>
+
+While the Proximity Mine arms, its **eight sensor windows blink amber**, twice a second. Once it is live, a
+**red light sweeps round the windows** (0.1 s per window, with a fading trail) and the sensor dome **flashes red
+every 1.2 s with a sonar ping**. Detection is the original one: anyone who walks within range sets it off.
+
+<p align="center"><img src="mods/mines/images/mines_proximity_trigger.gif" width="640" alt="Proximity Mine arming, going live and being triggered"></p>
+
+## What changes, what stays original
+
+| | Original GoldenEye 007 | With Mines |
+|---|---|---|
+| Mine models | stock N64 models | new detailed models and textures (or low-poly, `mines_hq=0`) |
+| Remote Mine | no lights, no sound while waiting | six-LED chase + beep |
+| Timed Mine | no visible countdown | 30-segment ring (green/yellow/red) + beep countdown |
+| Proximity Mine | no arming / armed indicator | amber while arming, red sweep + sonar ping when live |
+| Fuses, damage, blast, trigger radius | stock | **unchanged** |
+| Pickups and loadouts | stock | **unchanged** |
+
+With the mod switched off (`mod_mines=0`) the game is the stock one.
+
+## Install
 
 - **Players, manual install:** [INSTALL.md](mods/mines/INSTALL.md) (step by step, no programming needed)
 - **Let an AI agent do it:** [AI_INSTALL_PROMPT.md](mods/mines/AI_INSTALL_PROMPT.md) (copy-paste prompt for Grok Bot, Claude Code, Cursor, ...)
 - **Modders:** see [For modders](#for-modders) below
 
-## Requirements
+Repository: [project-midas-mines](https://github.com/Only1Rudeboy/project-midas-mines), branch `main`.
+
+### Requirements
 
 - Your own **GoldenEye 007 (USA)** ROM (12,582,912 bytes, `.z64`/`.v64`/`.n64`). It is never included, and nobody may send or upload it.
 - Windows 10/11 or Linux, a GPU with OpenGL 3.x.
 - A Project Midas build from this repository (build it yourself or let an AI agent do it, see the guides above).
 - The mine files from this repository: `port/assets/custom_props/Models/*` -> `Data/Models/`, `Data/Sounds/remote_mine_beep.wav` -> `Data/Sounds/`.
-
-Mod by **Rudeboy**.
 
 ## Switches
 
@@ -84,3 +150,7 @@ Bond and logs models, LEDs, ring, beeps and explosions.
 ## Changes
 
 See [CHANGELOG.md](mods/mines/CHANGELOG.md).
+
+---
+
+*Built on [Project Midas](https://github.com/murkantor/Project-Midas), the GoldenEye 007 PC port.*
