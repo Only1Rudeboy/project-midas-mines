@@ -15,7 +15,14 @@ is changed; with the mod switched off (`mod_mines=0`) the game is the stock 1.0.
 - **Let an AI agent do it:** [AI_INSTALL_PROMPT.md](AI_INSTALL_PROMPT.md) (copy-paste prompt for Grok Bot, Claude Code, Cursor, ...)
 - **Modders:** see [For modders](#for-modders) below
 
-You need your own GoldenEye 007 (USA) ROM. It is never included, and nobody may send or upload it.
+## Requirements
+
+- Your own **GoldenEye 007 (USA)** ROM (12,582,912 bytes, `.z64`/`.v64`/`.n64`). It is never included, and nobody may send or upload it.
+- Windows 10/11 or Linux, a GPU with OpenGL 3.x.
+- A Project Midas build from this repository (build it yourself or let an AI agent do it, see the guides above).
+- The mine files from this repository: `port/assets/custom_props/Models/*` -> `Data/Models/`, `Data/Sounds/remote_mine_beep.wav` -> `Data/Sounds/`.
+
+Mod by **Rudeboy**.
 
 ## Switches
 
