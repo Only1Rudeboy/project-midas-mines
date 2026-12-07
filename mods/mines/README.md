@@ -11,6 +11,7 @@ same blast, same trigger radius.
 
 - [Highlights](#highlights)
 - [The three mines](#the-three-mines)
+- [HQ vs LQ models](#hq-vs-lq-models)
 - [What changes, what stays original](#what-changes-what-stays-original)
 - [Install](#install)
 - [Switches](#switches)
@@ -66,6 +67,22 @@ every 1.2 s with a sonar ping**. Detection is the original one: anyone who walks
 
 <p align="center"><img src="images/mines_proximity_trigger.gif" width="640" alt="Proximity Mine arming, going live and being triggered"></p>
 
+## HQ vs LQ models
+
+Every mine comes in two model variants: a **detailed HQ model** (the default) and a **simple low-poly LQ model**
+for weaker PCs. The lights, ring, sounds and gameplay are the same in both. Close-ups from the game, same mine,
+same distance:
+
+| Mine | HQ (`mines_hq=1`, default) | LQ (`mines_hq=0`) |
+|---|---|---|
+| **Remote Mine** | <img src="images/mines_remote_hq.jpg" width="360" alt="Remote Mine, HQ model"> | <img src="images/mines_remote_lq.jpg" width="360" alt="Remote Mine, LQ model"> |
+| **Timed Mine** | <img src="images/mines_timed_hq.jpg" width="360" alt="Timed Mine, HQ model"> | <img src="images/mines_timed_lq.jpg" width="360" alt="Timed Mine, LQ model"> |
+| **Proximity Mine** | <img src="images/mines_proximity_hq.jpg" width="360" alt="Proximity Mine, HQ model"> | <img src="images/mines_proximity_lq.jpg" width="360" alt="Proximity Mine, LQ model"> |
+| Triangles (planted model) | Remote 9,364 / Timed 11,034 / Proximity 10,578 | Remote 1,269 / Timed 1,269 / Proximity 1,249 |
+
+**Toggle:** `mines_hq` in `midas.ini` (section `[display]`): `1` = HQ (default), `0` = LQ. It is an ini setting only
+(no menu entry) and takes effect at the next level start. The original N64 mines come back with `mod_mines=0`.
+
 ## What changes, what stays original
 
 | | Original GoldenEye 007 | With Mines |
@@ -97,7 +114,8 @@ Repository: [project-midas-mines](https://github.com/Only1Rudeboy/project-midas-
 ## Switches
 
 `midas.ini` `[display]`: `mod_mines=1` (default) / `0` = original mines, also in the game under
-watch > Options > Gameplay > Port Options > **New Mines**. `mines_hq=1` (default) detailed meshes, `0` low-poly.
+watch > Options > Gameplay > Port Options > **New Mines**. `mines_hq=1` (default) detailed meshes, `0` low-poly
+(ini only, see [HQ vs LQ models](#hq-vs-lq-models)).
 Both take effect at the next level start.
 
 ## Licence of the mine assets
