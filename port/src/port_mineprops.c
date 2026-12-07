@@ -1065,12 +1065,43 @@ static void mpStatus(s32 t, WeaponObjRecord *rw, WeaponObjRecord *tw)
  * stepped 6:00 -> 3:00 -> 0:10 with the harness press, the remote set off, the
  * timed one left to explode (stock fuse; GE_MINEPROPS_TIMEDTIMER=<ticks> makes
  * it short). mods/mines_only_v1: a proximity mine is planted further ahead too. */
+/* GE_MINEPROPS_RESTART=n (dev): after the check the same stage is started
+ * again n times in this session (frontChangeMenu MENU_RUN_STAGE, the GE_STAGE
+ * launch path) and the check runs again on the fresh level. */
+static s32 sCdT, sCdTt, sCdPhase, sCdLogT, sCdFp, sCdRuns, sCdLastTimer = -1;
+static WeaponObjRecord *sCdRw, *sCdTw, *sCdPw;
 static void mpCheckDam(void)
 {
-    static s32 t, tt, phase, logT, fp;
-    static WeaponObjRecord *rw, *tw, *pw;
+#define t sCdT
+#define tt sCdTt
+#define phase sCdPhase
+#define logT sCdLogT
+#define fp sCdFp
+#define rw sCdRw
+#define tw sCdTw
+#define pw sCdPw
     const char *e;
     (void) e;
+    if (sCdLastTimer >= 0 && g_GlobalTimer < sCdLastTimer && phase >= 9 && phase != 99)
+    {   /* a new level load (the global timer starts again): run the check again */
+        printf("mineprops: check: level reloaded (run %d)\n", (int) sCdRuns + 1);
+        t = tt = logT = fp = 0; phase = 0; rw = tw = pw = NULL;
+    }
+    sCdLastTimer = g_GlobalTimer;
+    if (phase == 9)
+    {
+        const char *r = getenv("GE_MINEPROPS_RESTART");
+        if (r != NULL && sCdRuns < atoi(r))
+        {
+            extern void frontChangeMenu(s32 menu, s32 reload);
+            sCdRuns++;
+            printf("mineprops: check: restart %d - starting the level again\n", (int) sCdRuns);
+            frontChangeMenu(MENU_RUN_STAGE, 1);
+            phase = 10;
+        }
+        else phase = 99;
+        return;
+    }
     if (phase >= 9 || g_CurrentPlayer == NULL || g_CurrentPlayer->prop == NULL) return;
     g_PlayerInvincible = 1;   /* dev check: Bond stands next to both explosions */
     if (g_ClockTimer > 0) { t += g_ClockTimer; tt += g_ClockTimer; }
@@ -1104,7 +1135,7 @@ static void mpCheckDam(void)
         if (t < 240) return;
         e = NULL;
         rw = mpSpawn(PROP_CHRREMOTEMINE, ITEM_REMOTEMINE, 40.0f, -11.0f, 2, 0);
-        pw = mpSpawn(PROP_CHRPROXIMITYMINE, ITEM_PROXIMITYMINE, 70.0f, 0.0f, 2 * 60, 0);   /* arming 2 s, then armed (timer 1) */
+        pw = mpSpawn(PROP_CHRPROXIMITYMINE, ITEM_PROXIMITYMINE, 330.0f, 0.0f, 2 * 60, 0);   /* arming 2 s, then armed (timer 1); outside the stock 250-unit trigger */
         {   /* GE_MINEPROPS_TIMEDTIMER=<ticks>: short stock fuse so the 30 beep ticks (and the pitch climb) play within the check */
             const char *tt = getenv("GE_MINEPROPS_TIMEDTIMER");
             tw = mpSpawn(PROP_CHRTIMEDMINE, ITEM_TIMEDMINE, 40.0f, 11.0f, tt != NULL && atoi(tt) > 0 ? atoi(tt) : 32000, !(e && e[0] && e[0] != '0'));
@@ -1137,6 +1168,14 @@ static void mpCheckDam(void)
         printf("mineprops: check: done\n");
         phase = 9; return;
     }
+#undef t
+#undef tt
+#undef phase
+#undef logT
+#undef fp
+#undef rw
+#undef tw
+#undef pw
 }
 #endif /* MIDAS_DEV_HARNESS (dam check) */
 

@@ -2,6 +2,8 @@
 
 # Project Midas
 
+> **This branch (`mods/mines_only_v1`): the original game + the new mines only.** Read [mods/mines/README.md](mods/mines/README.md) - players: [INSTALL.md](mods/mines/INSTALL.md), AI agent: [AI_INSTALL_PROMPT.md](mods/mines/AI_INSTALL_PROMPT.md), modders: [For modders](mods/mines/README.md#for-modders).
+
 This is a video game about Jimothy's presumed-dead best friend Jarvis turns out to be alive, and in possession of a space laser he intends to point at a city - so Jimothy goes to the Cuban jungle and drops Jarvis off a satellite dish.
 
 Project Midas is a work-in-progress PC port of GE, built from the N64 decompilation. It runs on Windows and Linux and reads its game data from your own copy of the US cart.
