@@ -2,7 +2,7 @@
 
 # Project Midas
 
-> **This branch (`mods/mines_only_v1`): the original game + the new mines only.** Read [mods/mines/README.md](mods/mines/README.md) - players: [INSTALL.md](mods/mines/INSTALL.md), AI agent: [AI_INSTALL_PROMPT.md](mods/mines/AI_INSTALL_PROMPT.md), modders: [For modders](mods/mines/README.md#for-modders).
+> **This repository ([project-midas-mines](https://github.com/Only1Rudeboy/project-midas-mines), branch `main`): the original game + the new mines only.** Read [mods/mines/README.md](mods/mines/README.md) - players: [INSTALL.md](mods/mines/INSTALL.md), AI agent: [AI_INSTALL_PROMPT.md](mods/mines/AI_INSTALL_PROMPT.md), modders: [For modders](mods/mines/README.md#for-modders).
 
 This is a video game about Jimothy's presumed-dead best friend Jarvis turns out to be alive, and in possession of a space laser he intends to point at a city - so Jimothy goes to the Cuban jungle and drops Jarvis off a satellite dish.
 

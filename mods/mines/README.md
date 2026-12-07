@@ -1,4 +1,4 @@
-# Mines mod for Project Midas (`mods/mines_only_v1`)
+# Mines mod for Project Midas ([project-midas-mines](https://github.com/Only1Rudeboy/project-midas-mines), branch `main`)
 
 The **original GoldenEye 007** (Project Midas PC port, base 1.0.2b) plus **only** the new mines:
 

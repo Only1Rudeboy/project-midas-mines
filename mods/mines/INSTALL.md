@@ -1,7 +1,7 @@
 # Project Midas Mines mod – Installation guide (players)
 
 Project Midas is a PC port of GoldenEye 007 (N64), rebuilt from decompiled C code. This branch
-(`mods/mines_only_v1`) is the **original game** plus only the new mines: Remote, Timed and Proximity
+(`main` of https://github.com/Only1Rudeboy/project-midas-mines) is the **original game** plus only the new mines: Remote, Timed and Proximity
 Mine with their own models, textures, lights and beep. Everything else plays exactly like the N64 game,
 and the mines keep their original gameplay (same fuses, damage and triggers).
 
@@ -18,7 +18,7 @@ Nobody can give it to you and you must never upload it anywhere.
 | A GPU with OpenGL 3.x drivers | your normal graphics driver |
 | Your own **GoldenEye 007 (USA)** ROM, e.g. `GoldenEye 007 (USA).z64` (12,582,912 bytes). `.z64`, `.v64` and `.n64` byte orders all work | dumped from your own cartridge |
 | `ProjectMidas.exe` built from this branch, plus `SDL2.dll` | a Windows download from the maintainer (Rudeboy), if one is offered for this branch, or build it yourself (section 8), or let an AI agent do it (`AI_INSTALL_PROMPT.md`) |
-| The mod files from this branch (models, textures, mine sound) | GitHub: open branch `mods/mines_only_v1`, green **Code** button > **Download ZIP**, unzip it |
+| The mod files from this branch (models, textures, mine sound) | GitHub: open branch `main` of https://github.com/Only1Rudeboy/project-midas-mines, green **Code** button > **Download ZIP**, unzip it |
 
 ## 2. Folder layout
 
@@ -105,8 +105,8 @@ The Windows exe is cross-compiled with MinGW (i686) on Linux; the Linux build is
 `Dockerfile` (Ubuntu 24.04) installs exactly the needed packages and SDL2 2.30.11 (Linux i686 + MinGW package).
 
 ```bash
-git clone -b mods/mines_only_v1 https://github.com/Only1Rudeboy/project-midas.git
-cd project-midas
+git clone https://github.com/Only1Rudeboy/project-midas-mines.git
+cd project-midas-mines
 docker build -t midas-dev .          # or install the packages listed in the Dockerfile yourself
 docker run --rm -it -v "$PWD":/home/dev/project midas-dev
 # inside the container:

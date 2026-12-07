@@ -1,4 +1,4 @@
-# Mines mod assets (mods/mines_only_v1)
+# Mines mod assets (project-midas-mines)
 
 The 22 files in `Models/` are the new Remote, Timed and Proximity mines: one low-poly
 mesh and one `*_hq` mesh each, for the planted / pickup prop (`chr*.obj`) and the
