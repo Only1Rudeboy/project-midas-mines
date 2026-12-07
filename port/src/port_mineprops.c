@@ -1066,8 +1066,8 @@ static void mpStatus(s32 t, WeaponObjRecord *rw, WeaponObjRecord *tw)
  * timed one left to explode (stock fuse; GE_MINEPROPS_TIMEDTIMER=<ticks> makes
  * it short). mods/mines_only_v1: a proximity mine is planted further ahead too. */
 /* GE_MINEPROPS_RESTART=n (dev): after the check the same stage is started
- * again n times in this session (frontChangeMenu MENU_RUN_STAGE, the GE_STAGE
- * launch path) and the check runs again on the fresh level. */
+ * again n times in this session (boss.c bossSetLoadedStage: the stage is
+ * unloaded and loaded again) and the check runs again on the fresh level. */
 static s32 sCdT, sCdTt, sCdPhase, sCdLogT, sCdFp, sCdRuns, sCdLastTimer = -1;
 static WeaponObjRecord *sCdRw, *sCdTw, *sCdPw;
 static void mpCheckDam(void)
@@ -1093,10 +1093,11 @@ static void mpCheckDam(void)
         const char *r = getenv("GE_MINEPROPS_RESTART");
         if (r != NULL && sCdRuns < atoi(r))
         {
-            extern void frontChangeMenu(s32 menu, s32 reload);
+            extern void bossSetLoadedStage(s32 stage);
+            extern s32 g_StageNum;
             sCdRuns++;
-            printf("mineprops: check: restart %d - starting the level again\n", (int) sCdRuns);
-            frontChangeMenu(MENU_RUN_STAGE, 1);
+            printf("mineprops: check: restart %d - loading stage %d again\n", (int) sCdRuns, (int) g_StageNum);
+            bossSetLoadedStage(g_StageNum);   /* boss.c main loop: unload this stage, load it again (same session) */
             phase = 10;
         }
         else phase = 99;
