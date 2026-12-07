@@ -364,6 +364,10 @@ option(GE_VIDEO "Build the fast3d renderer (SDL2 + OpenGL)" OFF)
 # (incl. 007 mode) selectable regardless of save state. Progression logic
 # untouched otherwise - saves still record normally.
 option(GE_UNLOCK_ALL "Unlock all missions and difficulties (testing)" OFF)
+option(MIDAS_DEV_HARNESS "Compile in the Mines mod self-check (GE_MINEPROPS_CHECK, box tests only)" OFF)
+if(MIDAS_DEV_HARNESS)
+    add_compile_definitions(MIDAS_DEV_HARNESS=1)
+endif()
 if(GE_UNLOCK_ALL)
     add_compile_definitions(GE_UNLOCK_ALL=1)
 endif()

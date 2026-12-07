@@ -234,6 +234,7 @@ static const struct PortOpt sOpts[] = {
     TOGGLE("scope_steady",       "[display]", "Steady Scope\n",       PORTOPT_CAT_GAMEPLAY),
     TOGGLE("distance_fading",    "[display]", "Distance Fading\n",    PORTOPT_CAT_GAMEPLAY),
     TOGGLE("fix_shootthrough",   "[display]", "Shoot-Through Fix\n",  PORTOPT_CAT_GAMEPLAY),
+    TOGGLE("mod_mines",          "[display]", "New Mines\n",          PORTOPT_CAT_GAMEPLAY), /* mod: new remote/timed/proximity mines */
     TOGGLE("true_enemy_rockets", "[display]", "True Enemy Rockets\n", PORTOPT_CAT_GAMEPLAY),
     /* adzy (play as ssf character) is ini-only */
     TOGGLE("unlock_all",         "[display]", "Unlock All\n",         PORTOPT_CAT_GAMEPLAY),

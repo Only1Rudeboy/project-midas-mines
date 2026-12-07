@@ -1148,6 +1148,8 @@ void portAudioPump(void)
             }
         }
 
+        { extern void portMinePropsMix(s16 *buf, u32 samples); portMinePropsMix(frameBuf, samples); }   /* Mines mod: mine beeps (port_mineprops.c) */
+
         { /* always-on: digital proof of synthesis - report the first frame
            * that contains a nonzero sample */
             static s32 heard;

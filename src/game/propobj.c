@@ -7920,6 +7920,12 @@ void sub_GAME_7F04AC20(PropRecord *prop, ModelRenderData *mrData, s32 arg2)
         for (child = prop->child; child != NULL; child = child->prev)
         {
             sub_GAME_7F04AC20(child, mrData, arg2);
+#ifndef TARGET_N64
+            {   /* Mines mod: a mine stuck on a prop is drawn as its child (port_mineprops.c) */
+                extern Gfx *portMinePropsDraw(PropRecord *prop, Gfx *gdl, s32 opaque);
+                mrData->gdl = portMinePropsDraw(child, mrData->gdl, arg2 == 0 && mrData->flags == 1);
+            }
+#endif
         }
 
         if (arg2)
@@ -8103,6 +8109,12 @@ Gfx *chrobjRenderProp(PropRecord *prop, Gfx *gdl, s32 arg2)
     mrData.fogcolour.word = (sp48.rgba[0] << 0x18) | (sp48.rgba[1] << 0x10) | (sp48.rgba[2] << 0x08) | (sp48.rgba[3] << 0x00);
 
     sub_GAME_7F04AC20(prop, &mrData, arg2);
+#ifndef TARGET_N64
+    {   /* Mines mod: LED chase / countdown ring / sensor lights over the new meshes (port_mineprops.c) */
+        extern Gfx *portMinePropsDraw(PropRecord *prop, Gfx *gdl, s32 opaque);
+        mrData.gdl = portMinePropsDraw(prop, mrData.gdl, sp44 == 1);
+    }
+#endif
 
     return mrData.gdl;
 }
@@ -9552,6 +9564,11 @@ bool propobjFindHit(Model *model, ModelNode *startNode, coord3d *rayPos, coord3d
                         if (rodata->Secondary != NULL)
                         {
                             s5 = rodata->Secondary;
+                        }
+                        {   /* Mines mod: shoot the stock mesh under the new OBJ (port_mineprops.c) */
+                            extern Gfx *portMinePropsHitDl(const struct ModelRoData_DisplayListRecord *rec);
+                            Gfx *hitdl = portMinePropsHitDl(rodata);
+                            if (hitdl != NULL) s3 = hitdl;
                         }
 #endif
 
@@ -15943,6 +15960,9 @@ void handle_alarm_gas_timer_calldamage(void)
     handle_gas_damage();
     if_enabled_reset_clock();
     check_guard_detonate_proxmine();
+#ifndef TARGET_N64
+    { extern void portMinePropsTick(void); portMinePropsTick(); }   /* Mines mod: mine sounds (port_mineprops.c) */
+#endif
     g_RemoteMineOwnerTriggerFlag = 0;
 
     return;

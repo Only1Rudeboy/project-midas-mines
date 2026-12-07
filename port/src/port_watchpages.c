@@ -127,6 +127,7 @@ static const struct PortWatchRowDef sGenSettings[] = {
 static const struct PortWatchRowDef sPortOpts[] = {
     { PWROW_OPT,       "unlock_all",         NULL, 0, 0 },   /* first */
     { PWROW_OPT,       "fix_shootthrough",   NULL, 0, 0 },
+    { PWROW_OPT,       "mod_mines",          NULL, 0, 0 },   /* Mines mod */
     { PWROW_OPT,       "distance_fading",    NULL, 0, 0 },
     { PWROW_OPT,       "true_enemy_rockets", NULL, 0, 0 },
     { PWROW_OPT,       "unlimited_explosions", NULL, 0, 0 }, /* was folder-only */

@@ -25,6 +25,7 @@ static const struct PortOptHelp sHelp[] = {
     /* PORT OPTIONS */
     { "unlock_all",         "Unlocks all missions and cheats, still saves progress." },
     { "fix_shootthrough",   "Fixes shots passing through some walls." },
+    { "mod_mines",          "Mod: new remote, timed and proximity mines. Next level." },
     { "distance_fading",    "Distant props and characters fade out." },
     { "true_enemy_rockets", "Enemy Rockets cheat stops guards keeping their old guns." },
     { "unlimited_explosions", "Up to 100 explosions at once." },

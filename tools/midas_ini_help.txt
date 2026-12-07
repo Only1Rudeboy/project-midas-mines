@@ -220,6 +220,13 @@ padN_stickmode.
                       |            | no_head_roll=1 is read as 0)
   fix_shootthrough    | 1          | 1 fixes shots passing through walls near
                       |            | room portals; 0 = original bug
+  mod_mines           | 1          | Mines mod: new remote, timed and
+                      |            | proximity mine models, lights and beep
+                      |            | (Data/Models, Data/Sounds). 0 = the
+                      |            | original mines. Gameplay stays stock.
+                      |            | Next level start. Watch: Port Opts
+  mines_hq            | 1          | Mines mod: 1 = detailed *_hq meshes,
+                      |            | 0 = low-poly meshes
   true_enemy_rockets  | 1          | 0 restores the original Enemy Rockets
                       |            | cheat bug (guards keep old weapon)
   unlimited_explosions| 1          | 100 explosions at once instead of 6.

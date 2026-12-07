@@ -297,6 +297,12 @@ void load_object_fill_header(struct ModelFileHeader *objheader, u8 *name, u8* ds
         filedata = _fileNameLoadToBank(name, 0, 0x100, 4);
     }
     
+#ifndef TARGET_N64
+    {   /* Mines mod: an OBJ replacement of THIS file changed numtextures on its last load - stock counts again (port_models.c) */
+        extern s32 portModelHeaderPristine(ModelFileHeader *hdr, const char *name);
+        portModelHeaderPristine(objheader, (const char *) name);
+    }
+#endif
     objheader->Switches = (struct ModelNode **)filedata;
     
     // hmmmmmmmmmmmm
@@ -352,6 +358,10 @@ void load_object_fill_header(struct ModelFileHeader *objheader, u8 *name, u8* ds
             if (converted)
             {
                 sub_GAME_7F075A90(objheader, 0x5000000, (u32) filedata);
+                {   /* Mines mod: Data/Models mine OBJ for the six mine models only (port_models.c; absent / mod off = ROM model) */
+                    extern void portModelReplaceCompiled(ModelFileHeader *hdr, const char *name);
+                    portModelReplaceCompiled(objheader, (const char *) name);
+                }
             }
             else
             {
@@ -370,6 +380,10 @@ void load_object_fill_header(struct ModelFileHeader *objheader, u8 *name, u8* ds
             /* PORT: compiled-in model data already holds real pointers, so vma
              * == fileramaddr makes the promote a no-op. */
             sub_GAME_7F075A90(objheader, (s32) filedata, (u32) filedata);
+            {   /* Mines mod (port_models.c), compiled-in model data */
+                extern void portModelReplaceCompiled(ModelFileHeader *hdr, const char *name);
+                portModelReplaceCompiled(objheader, (const char *) name);
+            }
         }
     }
     portSwapInlineTextures(objheader, filedata);

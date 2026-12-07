@@ -2547,6 +2547,10 @@ void texLoad(s32 *updateword, struct texpool *pool)
     if (tex == NULL)
     {
 #ifndef TARGET_N64
+        { /* Mines mod: own mine pictures 0xD00.. (port_modeltex.c, Data/Models/mine_*.bmp) */
+            extern s32 portModelTexServe(s32 num, struct texpool *pool, s32 *updateword);
+            if (portModelTexServe(g_TexNumToLoad, pool, updateword)) return;
+        }
         extern unsigned long long portProfNow(void);
         extern void portHitchNote(int cat, unsigned long long us);
         const unsigned long long hitchT0 = portProfNow(); /* hitchlog.c */

@@ -1108,6 +1108,8 @@ static int videoSetDisplayOption(const char *key, const char *value)
     if (SDL_strcasecmp(key, "xbox_xlu_retained") == 0) { s_CfgXboxXluRetained = SDL_atoi(value) != 0; gfx_xbox_xlu_retained = s_CfgXboxXluRetained ? 1u : 0u; return 1; }
     if (SDL_strcasecmp(key, "xbox_xlu_planar_units") == 0) { s_CfgXboxXluPlanar = SDL_atoi(value) != 0; gfx_xbox_xlu_planar_units = s_CfgXboxXluPlanar ? 1u : 0u; return 1; }
     if (SDL_strcasecmp(key, "fix_shootthrough") == 0) { s_CfgFixShootThrough = SDL_atoi(value); return 1; }
+    if (SDL_strcasecmp(key, "mod_mines") == 0) { extern void modMinesCfgSet(s32 on); modMinesCfgSet(SDL_atoi(value) != 0); return 1; } /* Mines mod */
+    if (SDL_strcasecmp(key, "mines_hq") == 0) { extern void modMinesHqSet(s32 on); modMinesHqSet(SDL_atoi(value) != 0); return 1; }
     if (SDL_strcasecmp(key, "distance_fading") == 0) { s_CfgDistanceFading = SDL_atoi(value); return 1; }
     if (SDL_strcasecmp(key, "true_enemy_rockets") == 0) { s_CfgTrueEnemyRockets = SDL_atoi(value); return 1; }
     if (SDL_strcasecmp(key, "show_fps") == 0)      { s_CfgShowFps = SDL_atoi(value); return 1; }
@@ -1531,6 +1533,8 @@ s32 portVideoOptionGet(const char *key, s32 *out)
     }
     if (SDL_strcasecmp(key, "distance_fading") == 0) { *out = s_CfgDistanceFading; return 1; }
     if (SDL_strcasecmp(key, "fix_shootthrough") == 0) { *out = s_CfgFixShootThrough; return 1; }
+    if (SDL_strcasecmp(key, "mod_mines") == 0) { extern s32 modMinesCfgGet(void); *out = modMinesCfgGet(); return 1; }
+    if (SDL_strcasecmp(key, "mines_hq") == 0) { extern s32 modMinesHqGet(void); *out = modMinesHqGet(); return 1; }
     if (SDL_strcasecmp(key, "true_enemy_rockets") == 0) { *out = s_CfgTrueEnemyRockets; return 1; }
     if (SDL_strcasecmp(key, "adzy") == 0)          { *out = s_CfgAdzy;         return 1; }
     if (SDL_strcasecmp(key, "unlock_all") == 0)    { *out = s_CfgUnlockAll;    return 1; }
@@ -2286,6 +2290,7 @@ static void videoWriteDefaultIni(void)
     fprintf(f, "room_cache=%d\n", s_CfgRoomCache);
     fprintf(f, "tri_hoist=%d\n", s_CfgTriHoist ? 1 : 0);
     fprintf(f, "fix_shootthrough=%d\n", s_CfgFixShootThrough);
+    { extern s32 modMinesCfgGet(void); extern s32 modMinesHqGet(void); fprintf(f, "mod_mines=%d\nmines_hq=%d\n", (int) modMinesCfgGet(), (int) modMinesHqGet()); } /* Mines mod */
     fprintf(f, "distance_fading=%d\n", s_CfgDistanceFading);
     fprintf(f, "true_enemy_rockets=%d\n", s_CfgTrueEnemyRockets);
     fprintf(f, "hfov_wide=%d\n", (int) videoHfovWide());
