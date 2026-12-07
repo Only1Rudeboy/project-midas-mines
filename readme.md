@@ -57,8 +57,8 @@ Every tick plays the same beep as the Remote Mine, faster and faster as the fuse
 ### Proximity Mine
 
 <table><tr>
-<td align="center"><img src="mods/mines/images/mines_proximity_arming.jpg" width="360" alt="Proximity Mine arming, amber sensor lights"><br><b>Arming:</b> amber sensor lights</td>
-<td align="center"><img src="mods/mines/images/mines_proximity_armed.jpg" width="360" alt="Proximity Mine armed, red dome flash"><br><b>Armed:</b> red sweep and dome flash</td>
+<td align="center"><img src="mods/mines/images/mines_proximity_arming.jpg" width="420" alt="Proximity Mine arming, amber sensor lights"><br><b>Arming:</b> amber sensor lights</td>
+<td align="center"><img src="mods/mines/images/mines_proximity_armed.jpg" width="420" alt="Proximity Mine armed, red dome flash"><br><b>Armed:</b> red sweep and dome flash</td>
 </tr></table>
 
 While the Proximity Mine arms, its **eight sensor windows blink amber**, twice a second. Once it is live, a
@@ -70,14 +70,14 @@ every 1.2 s with a sonar ping**. Detection is the original one: anyone who walks
 ## HQ vs LQ models
 
 Every mine comes in two model variants: a **detailed HQ model** (the default) and a **simple low-poly LQ model**
-for weaker PCs. The lights, ring, sounds and gameplay are the same in both. Close-ups from the game, same mine,
-same distance:
+for weaker PCs. The lights, ring, sounds and gameplay are the same in both. In-game close-ups, same mine,
+same camera, seen from an angle - look at the rounded edges, the feet and the grip grooves:
 
 | Mine | HQ (`mines_hq=1`, default) | LQ (`mines_hq=0`) |
 |---|---|---|
-| **Remote Mine** | <img src="mods/mines/images/mines_remote_hq.jpg" width="360" alt="Remote Mine, HQ model"> | <img src="mods/mines/images/mines_remote_lq.jpg" width="360" alt="Remote Mine, LQ model"> |
-| **Timed Mine** | <img src="mods/mines/images/mines_timed_hq.jpg" width="360" alt="Timed Mine, HQ model"> | <img src="mods/mines/images/mines_timed_lq.jpg" width="360" alt="Timed Mine, LQ model"> |
-| **Proximity Mine** | <img src="mods/mines/images/mines_proximity_hq.jpg" width="360" alt="Proximity Mine, HQ model"> | <img src="mods/mines/images/mines_proximity_lq.jpg" width="360" alt="Proximity Mine, LQ model"> |
+| **Remote Mine** | <img src="mods/mines/images/mines_remote_hq.jpg" width="420" alt="Remote Mine, HQ model"> | <img src="mods/mines/images/mines_remote_lq.jpg" width="420" alt="Remote Mine, LQ model"> |
+| **Timed Mine** | <img src="mods/mines/images/mines_timed_hq.jpg" width="420" alt="Timed Mine, HQ model"> | <img src="mods/mines/images/mines_timed_lq.jpg" width="420" alt="Timed Mine, LQ model"> |
+| **Proximity Mine** | <img src="mods/mines/images/mines_proximity_hq.jpg" width="420" alt="Proximity Mine, HQ model"> | <img src="mods/mines/images/mines_proximity_lq.jpg" width="420" alt="Proximity Mine, LQ model"> |
 | Triangles (planted model) | Remote 9,364 / Timed 11,034 / Proximity 10,578 | Remote 1,269 / Timed 1,269 / Proximity 1,249 |
 
 **Toggle:** `mines_hq` in `midas.ini` (section `[display]`): `1` = HQ (default), `0` = LQ. It is an ini setting only
